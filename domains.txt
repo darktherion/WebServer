@@ -1,0 +1,27 @@
+# Domener som peker til serveren og skal få hver sin side.
+# Én linje per domene. www-varianten tas med automatisk hvis den har DNS.
+# tenrix.com er ikke med her, det er selve prosjektappen.
+battlemind.net
+deathbeforedishonor.no
+disasterarea.no
+dittprosjekt.com
+dittprosjekt.net
+himesnekkra.no
+igorock.com
+kaozis.com
+lastepoch.no
+nanopase.com
+pcmekkarn.com
+pcmekkarn.no
+project1402.com
+raidgeek.com
+raidgeek.no
+rgeek.no
+simdps.com
+tenrix.net
+tenrix.no
+tensystems.net
+tensystems.no
+tirilnygard.com
+torkken.com
+tornygard.com

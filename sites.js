@@ -1,0 +1,155 @@
+import express from 'express';
+
+// Domener som viser selve prosjektappen (med innlogging). Alle andre domener
+// får en offentlig side hentet fra tabellen «sites».
+const APP_HOSTS = new Set(['tenrix.com', 'localhost', '127.0.0.1']);
+
+const COLOR = /^#[0-9a-f]{6}$/i;
+const DOMAIN = /^(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$/;
+
+export async function initSitesTable(db) {
+  await db.query(`CREATE TABLE IF NOT EXISTS sites (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    domain VARCHAR(253) NOT NULL UNIQUE,
+    title VARCHAR(200) NOT NULL,
+    tagline VARCHAR(300) NOT NULL DEFAULT '',
+    body TEXT,
+    accent CHAR(7) NOT NULL DEFAULT '#2563eb',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+  const [cols] = await db.query("SHOW COLUMNS FROM sites LIKE 'parked'");
+  if (!cols.length) {
+    await db.query('ALTER TABLE sites ADD COLUMN parked BOOLEAN NOT NULL DEFAULT TRUE');
+  }
+}
+
+function parkedPage(domain) {
+  return `<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>${escape(domain)} – parkert</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 1.5rem; box-sizing: border-box; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.75rem, 6vw, 3rem); overflow-wrap: anywhere; }
+    p { margin: 0; color: #888; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>${escape(domain)}</h1>
+    <p>Dette domenet er parkert.</p>
+  </div>
+</body>
+</html>`;
+}
+
+export const normalizeHost = (host = '') => host.toLowerCase().replace(/^www\./, '');
+export const isAppHost = (host) => APP_HOSTS.has(normalizeHost(host));
+
+const escape = (s = '') =>
+  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function page({ title, tagline = '', body = '', accent = '#2563eb' }, status = '') {
+  const paragraphs = String(body)
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escape(p).replace(/\n/g, '<br>')}</p>`)
+    .join('\n      ');
+  return `<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(title)}</title>
+  <style>
+    :root { color-scheme: light dark; --accent: ${COLOR.test(accent) ? accent : '#2563eb'}; font-family: system-ui, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    .hero { background: var(--accent); color: #fff; padding: 4rem 1.25rem 3rem; }
+    .hero h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); overflow-wrap: anywhere; }
+    .hero p { margin: .75rem 0 0; font-size: 1.2rem; opacity: .9; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    main { flex: 1; padding: 2rem 1.25rem; line-height: 1.6; }
+    footer { padding: 1.5rem; text-align: center; color: #888; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    <h1>${escape(title)}</h1>
+    ${tagline ? `<p>${escape(tagline)}</p>` : ''}
+  </div></header>
+  <main><div class="wrap">
+      ${paragraphs || (status ? `<p>${escape(status)}</p>` : '')}
+  </div></main>
+  <footer>${escape(title)}</footer>
+</body>
+</html>`;
+}
+
+// Middleware: viser domenets side hvis forespørselen ikke gjelder selve appen.
+export function siteMiddleware(db) {
+  return async (req, res, next) => {
+    if (isAppHost(req.hostname)) return next();
+    const domain = normalizeHost(req.hostname);
+    const [rows] = await db.execute('SELECT * FROM sites WHERE domain = ?', [domain]);
+    if (req.path !== '/') return res.redirect(302, '/');
+    if (!rows[0]) return res.status(404).type('html').send(parkedPage(domain));
+    if (rows[0].parked) return res.type('html').send(parkedPage(domain));
+    res.type('html').send(page(rows[0]));
+  };
+}
+
+// API for å administrere domenesidene (krever administrator).
+export function sitesRouter(db, auth) {
+  const router = express.Router();
+  router.use(auth.requireAdmin);
+
+  const clean = (b = {}) => ({
+    title: String(b.title ?? '').trim().slice(0, 200),
+    tagline: String(b.tagline ?? '').trim().slice(0, 300),
+    body: String(b.body ?? '').slice(0, 20000),
+    accent: COLOR.test(b.accent) ? b.accent : '#2563eb',
+    parked: b.parked === true || b.parked === 'on',
+  });
+
+  router.get('/', async (req, res) => {
+    const [rows] = await db.query('SELECT * FROM sites ORDER BY domain');
+    res.json(rows);
+  });
+
+  router.post('/', async (req, res) => {
+    const domain = normalizeHost(String(req.body?.domain ?? '').trim());
+    if (!DOMAIN.test(domain)) return res.status(400).json({ error: 'Ugyldig domenenavn' });
+    if (isAppHost(domain)) return res.status(400).json({ error: 'Det domenet brukes av prosjektappen' });
+    const s = clean({ title: domain, parked: true, ...req.body });
+    try {
+      await db.execute('INSERT INTO sites (domain, title, tagline, body, accent, parked) VALUES (?, ?, ?, ?, ?, ?)', [
+        domain, s.title || domain, s.tagline, s.body, s.accent, s.parked,
+      ]);
+    } catch (err) {
+      if (err.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: 'Domenet finnes allerede' });
+      throw err;
+    }
+    res.status(201).json({ ok: true });
+  });
+
+  router.put('/:id', async (req, res) => {
+    const s = clean(req.body);
+    if (!s.title) return res.status(400).json({ error: 'Tittel mangler' });
+    await db.execute('UPDATE sites SET title = ?, tagline = ?, body = ?, accent = ?, parked = ? WHERE id = ?', [
+      s.title, s.tagline, s.body, s.accent, s.parked, req.params.id,
+    ]);
+    res.json({ ok: true });
+  });
+
+  router.delete('/:id', async (req, res) => {
+    await db.execute('DELETE FROM sites WHERE id = ?', [req.params.id]);
+    res.json({ ok: true });
+  });
+
+  return router;
+}

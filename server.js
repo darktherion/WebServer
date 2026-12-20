@@ -2,6 +2,7 @@ import express from 'express';
 import mysql from 'mysql2/promise';
 import { createAuth, initAuthTables } from './auth.js';
 import { usersRouter } from './users.js';
+import { initSitesTable, siteMiddleware, sitesRouter } from './sites.js';
 
 const db = mysql.createPool({
   socketPath: process.env.DB_SOCKET,
@@ -14,6 +15,7 @@ const db = mysql.createPool({
 });
 
 await initAuthTables(db);
+await initSitesTable(db);
 const auth = createAuth(db);
 
 const app = express();
@@ -22,6 +24,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 const STATUSES = ['idé', 'pågår', 'ferdig'];
+
+// --- Andre domener enn tenrix.com får sin egen offentlige side fra databasen ---
+app.use(siteMiddleware(db));
 
 // --- Åpent for alle ---
 app.get('/api/health', async (req, res) => {
@@ -41,12 +46,14 @@ app.post('/logout', auth.logout);
 // --- Alt under her krever innlogging ---
 app.use(auth.requireLogin);
 app.get('/brukere', auth.requireAdmin, (req, res) => res.sendFile('brukere.html', { root: 'views' }));
+app.get('/domener', auth.requireAdmin, (req, res) => res.sendFile('domener.html', { root: 'views' }));
 app.use(express.static('public'));
 
 app.get('/api/me', (req, res) =>
   res.json({ id: req.user.id, username: req.user.username, is_admin: !!req.user.is_admin })
 );
 app.use('/api/users', usersRouter(db, auth));
+app.use('/api/sites', sitesRouter(db, auth));
 
 app.get('/api/projects', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM projects ORDER BY created_at DESC');

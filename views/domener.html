@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domener – Tenrix</title>
+  <link rel="stylesheet" href="/style.css?v=4">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Domener</h1>
+      <nav><a href="/">← Til prosjektene</a></nav>
+    </header>
+    <p class="muted">Parkerte domener viser bare «Dette domenet er parkert». Fjern krysset for å gi et domene sin egen side.</p>
+    <p id="message" class="message" hidden></p>
+
+    <form id="new-site">
+      <input name="domain" placeholder="nytt-domene.no" autocomplete="off" required>
+      <button>Legg til domene</button>
+    </form>
+
+    <div id="sites"></div>
+  </main>
+  <script src="/domener.js?v=2"></script>
+</body>
+</html>

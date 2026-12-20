@@ -69,6 +69,7 @@ form.onsubmit = async (e) => {
 api('/api/me').then(u => {
   document.getElementById('user').textContent = u.username;
   document.getElementById('users-link').hidden = !u.is_admin;
+  document.getElementById('sites-link').hidden = !u.is_admin;
 }).catch(() => {});
 checkHealth();
 load().catch(() => {});
