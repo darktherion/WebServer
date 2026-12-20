@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mine prosjekter</title>
+  <link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mine prosjekter</h1>
+      <form method="post" action="/logout">
+        <a id="users-link" href="/brukere" hidden>Brukere</a>
+        <span id="user" class="muted"></span>
+        <button class="secondary">Logg ut</button>
+      </form>
+    </header>
+    <p id="health" class="muted">Sjekker databasen …</p>
+
+    <form id="new-project">
+      <input name="name" placeholder="Prosjektnavn" required>
+      <input name="description" placeholder="Kort beskrivelse (valgfritt)">
+      <button>Legg til</button>
+    </form>
+
+    <ul id="projects"></ul>
+  </main>
+  <footer id="clock" aria-live="off"></footer>
+  <script src="/clock.js?v=3"></script>
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

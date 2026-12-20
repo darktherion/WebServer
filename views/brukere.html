@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brukere – Tenrix</title>
+  <link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Brukere</h1>
+      <nav><a href="/">← Til prosjektene</a></nav>
+    </header>
+    <p id="message" class="message" hidden></p>
+
+    <h2>Ny bruker</h2>
+    <form id="new-user">
+      <input name="username" placeholder="Brukernavn" autocomplete="off" required>
+      <input name="password" type="password" placeholder="Passord (minst 8 tegn)" autocomplete="new-password" minlength="8" required>
+      <label class="check"><input name="is_admin" type="checkbox"> Administrator</label>
+      <button>Legg til</button>
+    </form>
+
+    <h2>Alle brukere</h2>
+    <ul id="users"></ul>
+  </main>
+  <script src="/brukere.js"></script>
+</body>
+</html>
