@@ -3,32 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mine prosjekter</title>
-  <link rel="stylesheet" href="/style.css?v=4">
+  <title>Tenrix</title>
+  <link rel="stylesheet" href="/home.css?v=1">
 </head>
-<body>
-  <main>
-    <header>
-      <h1>Mine prosjekter</h1>
-      <form method="post" action="/logout">
-        <a id="sites-link" href="/domener" hidden>Domener</a>
-        <a id="users-link" href="/brukere" hidden>Brukere</a>
-        <span id="user" class="muted"></span>
-        <button class="secondary">Logg ut</button>
-      </form>
-    </header>
-    <p id="health" class="muted">Sjekker databasen …</p>
+<body class="home">
+  <nav class="topbar">
+    <a href="/prosjekter">Prosjekter</a>
+    <a id="sites-link" href="/domener" hidden>Domener</a>
+    <a id="users-link" href="/brukere" hidden>Brukere</a>
+    <span id="user"></span>
+    <form method="post" action="/logout"><button>Logg ut</button></form>
+  </nav>
 
-    <form id="new-project">
-      <input name="name" placeholder="Prosjektnavn" required>
-      <input name="description" placeholder="Kort beskrivelse (valgfritt)">
-      <button>Legg til</button>
-    </form>
-
-    <ul id="projects"></ul>
+  <main class="hero">
+    <h1><img src="/img/logo.png" alt="Tenrix.com" width="868" height="95"></h1>
+    <div class="tiles">
+      <a class="tile blue" href="#">Programming</a>
+      <a class="tile green" href="#">Identity</a>
+      <a class="tile orange" href="#">Consulting</a>
+      <a class="tile red" href="#">Hardware</a>
+    </div>
   </main>
+
   <footer id="clock" aria-live="off"></footer>
   <script src="/clock.js?v=3"></script>
-  <script src="/app.js?v=3"></script>
+  <script src="/home.js?v=1"></script>
 </body>
 </html>

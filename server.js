@@ -47,6 +47,7 @@ app.post('/logout', auth.logout);
 app.use(auth.requireLogin);
 app.get('/brukere', auth.requireAdmin, (req, res) => res.sendFile('brukere.html', { root: 'views' }));
 app.get('/domener', auth.requireAdmin, (req, res) => res.sendFile('domener.html', { root: 'views' }));
+app.get('/prosjekter', (req, res) => res.sendFile('prosjekter.html', { root: 'public' }));
 app.use(express.static('public'));
 
 app.get('/api/me', (req, res) =>
