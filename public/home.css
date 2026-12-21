@@ -43,6 +43,7 @@ body.home {
 .tile {
   aspect-ratio: 220 / 150;
   border-radius: 3px;
+  position: relative; overflow: hidden;
   display: flex; align-items: flex-end;
   padding: .8rem 1rem;
   color: #fff; text-decoration: none;
@@ -71,3 +72,15 @@ body.home {
   .tiles { gap: 3vw; }
   .hero h1 { margin-bottom: 3vw; }
 }
+
+/* Ikoner og tekst på flisene */
+.tile .icon {
+  position: absolute; top: 14%; left: 50%;
+  width: 34%; height: auto; transform: translateX(-50%);
+  opacity: .95; transition: transform .2s;
+}
+.tile:hover .icon, .tile:focus-visible .icon { transform: translateX(-50%) scale(1.08); }
+.tile .label { display: flex; flex-direction: column; line-height: 1.2; }
+.tile small { font-weight: 400; font-size: .75em; opacity: .85; margin-top: .15rem; }
+@media (max-width: 1000px) { .tile small { display: none; } }
+@media (max-width: 600px) { .tile small { display: block; } .tile .icon { width: 30%; top: 12%; } }
