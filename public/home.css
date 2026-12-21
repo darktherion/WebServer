@@ -84,3 +84,120 @@ body.home {
 .tile small { font-weight: 400; font-size: .75em; opacity: .85; margin-top: .15rem; }
 @media (max-width: 1000px) { .tile small { display: none; } }
 @media (max-width: 600px) { .tile small { display: block; } .tile .icon { width: 30%; top: 12%; } }
+
+/* Flisene er knapper */
+button.tile { border: 0; font-family: inherit; text-align: left; cursor: pointer; width: 100%; }
+.tile[aria-expanded="true"] { box-shadow: 0 0 0 3px #fff; transform: translateY(-3px); }
+
+/* Tekstfeltet under flisene */
+.info {
+  margin-top: 30px;
+  background: rgba(22, 22, 28, .82);
+  backdrop-filter: blur(6px);
+  border-radius: 6px;
+  border-top: 3px solid #888;
+  padding: 1.6rem 1.8rem;
+  animation: info-in .25s ease-out;
+}
+.info[data-color="blue"]   { border-top-color: #279cf3; }
+.info[data-color="green"]  { border-top-color: #66b92e; }
+.info[data-color="orange"] { border-top-color: #da932c; }
+.info[data-color="red"]    { border-top-color: #d65b4a; }
+.info-item { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: center; animation: info-in .3s ease-out; }
+.info-item[hidden] { display: none; }
+.info-item svg { width: 100%; height: auto; }
+.info h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+.info p { margin: 0; color: #c8c8d0; line-height: 1.6; }
+@keyframes info-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Små animasjoner i illustrasjonene */
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.leds circle:nth-child(odd) { animation: led 1.6s ease-in-out infinite; }
+.leds circle:nth-child(3n) { animation-delay: .5s; }
+@keyframes led { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .info, .info-item, .cursor, .leds circle { animation: none; } }
+
+@media (max-width: 600px) {
+  .info { margin-top: 16px; padding: 1.2rem; }
+  .info-item { grid-template-columns: 1fr; gap: 1rem; }
+  .info-item svg { max-width: 240px; margin: 0 auto; }
+}
+
+/* Fyldigere tekstfelt */
+.info { --accent: #888; padding: 2rem 2.2rem; }
+.info[data-color="blue"]   { --accent: #279cf3; }
+.info[data-color="green"]  { --accent: #66b92e; }
+.info[data-color="orange"] { --accent: #da932c; }
+.info[data-color="red"]    { --accent: #d65b4a; }
+.info { border-top-color: var(--accent); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.info-item { grid-template-columns: 320px 1fr; gap: 2.5rem; }
+.info-item svg {
+  padding: 1rem; border-radius: 8px;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+}
+.kicker {
+  display: inline-block; margin-bottom: .4rem;
+  color: var(--accent); font-size: .8rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.info h2 { font-size: 1.7rem; }
+.points {
+  list-style: none; margin: 1.2rem 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1.5rem;
+}
+.points li { position: relative; padding-left: 1.6rem; color: #e4e4ea; font-size: .95rem; }
+.points li::before {
+  content: ''; position: absolute; left: 0; top: .15em;
+  width: 1.05em; height: 1.05em; border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+}
+@media (max-width: 1000px) { .info-item { grid-template-columns: 240px 1fr; gap: 1.5rem; } }
+@media (max-width: 600px) {
+  .info { padding: 1.3rem; }
+  .info-item { grid-template-columns: 1fr; }
+  .info-item svg { max-width: 260px; }
+  .points { grid-template-columns: 1fr; }
+}
+
+/* Sentrer skissen (1920×1080) midt på skjermen i høyden. På skjermer som er
+   1080 piksler eller lavere står alt som før; på høyere skjermer flyttes
+   bakgrunn og innhold like mye ned. */
+body.home { --off: max(0px, (100vh - 1080px) / 2); background-position: center calc(var(--off) - 6px); }
+.hero { padding-top: calc(211px + var(--off)); }
+@media (max-width: 600px) {
+  body.home { background-position: center 40px; }
+  .hero { padding-top: 2rem; }
+}
+
+/* Skalering på store skjermer: --s settes av home.js (1 = 1920×1080 og mindre) */
+body.home {
+  --s: 1;
+  --off: max(0px, (100vh - 1080px * var(--s)) / 2);
+  background-size: calc(1920px * var(--s)) auto;
+  background-position: center calc(var(--off) - 6px);
+}
+.hero, .topbar, #clock { zoom: var(--s); }
+.hero { padding-top: calc(211px + var(--off) / var(--s)); }
+@media (max-width: 600px) {
+  body.home { background-size: 1000px auto; background-position: center 40px; }
+  .hero, .topbar, #clock { zoom: 1; }
+  .hero { padding-top: 2rem; }
+}
+
+/* Ekte sentrering i høyden: innholdet står midt mellom toppen og klokka,
+   uansett hvor høyt vinduet er. Tekstfeltet holder alltid plass til den
+   lengste teksten, så siden ikke hopper når du bytter flis. */
+.hero {
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 3.5rem; padding-bottom: 1rem;
+}
+.info { display: grid; }
+.info[hidden] { display: grid; visibility: hidden; }
+.info-item { grid-area: 1 / 1; }
+.info-item[hidden] { display: grid; visibility: hidden; }
+body.home { background-position: center var(--bgy, -6px); }
+@media (max-width: 600px) {
+  .hero { padding-top: 2rem; justify-content: flex-start; }
+  body.home { background-position: center 40px; }
+}

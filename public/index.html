@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tenrix</title>
-  <link rel="stylesheet" href="/home.css?v=4">
+  <link rel="stylesheet" href="/home.css?v=9">
 </head>
 <body class="home">
   <nav class="topbar">
@@ -18,27 +18,111 @@
   <main class="hero">
     <h1><img src="/img/logo.png" alt="Tenrix.com" width="868" height="95"></h1>
     <div class="tiles">
-      <a class="tile blue" href="#">
+      <button type="button" class="tile blue" data-info="programming" aria-controls="info" aria-expanded="true">
         <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="3"/><path d="M6 18h52"/><circle cx="11" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/><path d="M24 28l-7 6 7 6M40 28l7 6-7 6M35 25l-6 18"/></svg>
         <span class="label">Programming<small>Web, apper og systemer</small></span>
-      </a>
-      <a class="tile green" href="#">
+      </button>
+      <button type="button" class="tile green" data-info="identity" aria-controls="info" aria-expanded="false">
         <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6L48 30 32 58 16 30z"/><path d="M32 58V36"/><circle cx="32" cy="31" r="4"/><path d="M8 58h12M44 58h12"/></svg>
         <span class="label">Identity<small>Logo og profil for bedriften</small></span>
-      </a>
-      <a class="tile orange" href="#">
+      </button>
+      <button type="button" class="tile orange" data-info="consulting" aria-controls="info" aria-expanded="false">
         <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h7l6 26h28l5-18H16"/><circle cx="23" cy="47" r="3.5"/><circle cx="42" cy="47" r="3.5"/><circle cx="50" cy="11" r="7"/><path d="M43 11h14M50 4c-2.5 2-2.5 12 0 14M50 4c2.5 2 2.5 12 0 14"/></svg>
         <span class="label">Consulting<small>Nettbutikk og hjelp på nett</small></span>
-      </a>
-      <a class="tile red" href="#">
+      </button>
+      <button type="button" class="tile red" data-info="hardware" aria-controls="info" aria-expanded="false">
         <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="18" width="28" height="28" rx="2"/><rect x="26" y="26" width="12" height="12"/><path d="M24 18v-8M32 18v-8M40 18v-8M24 54v-8M32 54v-8M40 54v-8M18 24h-8M18 32h-8M18 40h-8M54 24h-8M54 32h-8M54 40h-8"/></svg>
         <span class="label">Hardware<small>PC-er og servere</small></span>
-      </a>
+      </button>
     </div>
+
+    <section id="info" class="info" data-color="blue" aria-live="polite">
+      <article class="info-item" data-info="programming">
+        <svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="10" y="12" width="220" height="136" rx="8" fill="#15151a" stroke="#2c2c34"/>
+          <path d="M10 20a8 8 0 0 1 8-8h204a8 8 0 0 1 8 8v12H10z" fill="#24242c"/>
+          <circle cx="24" cy="22" r="4" fill="#ff5f57"/><circle cx="37" cy="22" r="4" fill="#febc2e"/><circle cx="50" cy="22" r="4" fill="#28c840"/>
+          <g stroke-linecap="round" stroke-width="6">
+            <path d="M28 52h34" stroke="#c678dd"/><path d="M70 52h58" stroke="#279cf3"/>
+            <path d="M44 70h26" stroke="#e5c07b"/><path d="M78 70h70" stroke="#98c379"/>
+            <path d="M44 88h44" stroke="#279cf3"/><path d="M96 88h30" stroke="#e06c75"/>
+            <path d="M60 106h60" stroke="#98c379"/>
+            <path d="M28 124h18" stroke="#c678dd"/>
+          </g>
+          <rect class="cursor" x="54" y="118" width="3" height="13" fill="#fff"/>
+        </svg>
+        <div><span class="kicker">30 år erfaring</span><h2>Programming</h2><p>Jeg har jobbet profesjonelt med programmering i 30 år. I dag jobber jeg mest med C# og .NET, og jeg har laget systemer for store virksomheter i både offentlig og privat sektor. Jeg er Microsoft-sertifisert som utvikler, serveradministrator og innen SQL-databaser.</p><ul class="points"><li>C# og .NET</li><li>Nettsider og webapper</li><li>SQL-databaser</li><li>Microsoft-sertifisert</li></ul></div>
+      </article>
+      <article class="info-item" data-info="identity" hidden>
+        <svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="34" y="40" width="130" height="80" rx="6" fill="#fff" transform="rotate(-8 99 80)"/>
+          <g transform="rotate(-8 99 80)">
+            <path d="M56 64l10-14 10 14-10 14z" fill="#66b92e"/>
+            <rect x="84" y="56" width="58" height="7" rx="3" fill="#2a2a31"/>
+            <rect x="84" y="68" width="40" height="5" rx="2.5" fill="#9a9aa3"/>
+            <rect x="52" y="96" width="70" height="4" rx="2" fill="#c9c9cf"/>
+            <rect x="52" y="104" width="50" height="4" rx="2" fill="#c9c9cf"/>
+          </g>
+          <circle cx="160" cy="118" r="13" fill="#66b92e"/><circle cx="188" cy="118" r="13" fill="#279cf3"/>
+          <circle cx="174" cy="94" r="13" fill="#da932c"/><circle cx="202" cy="94" r="13" fill="#d65b4a"/>
+          <g transform="translate(176 14) rotate(30)" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+            <path d="M14 0l12 20-12 26L2 20z" fill="#2a2a31"/><path d="M14 46V26"/><circle cx="14" cy="21" r="3"/>
+          </g>
+        </svg>
+        <div><span class="kicker">30 år erfaring</span><h2>Identity</h2><p>I 30 år har jeg hjulpet bedrifter med å bygge en tydelig visuell identitet. Det handler om logo og profil, grafikk og video, og reklamemateriell som får bedriften til å skille seg ut og fremstå helhetlig.</p><ul class="points"><li>Logo og profil</li><li>Grafikk og kollasjer</li><li>Video</li><li>Reklamemateriell</li></ul></div>
+      </article>
+      <article class="info-item" data-info="consulting" hidden>
+        <svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="10" y="12" width="220" height="136" rx="8" fill="#f4f4f6"/>
+          <path d="M10 20a8 8 0 0 1 8-8h204a8 8 0 0 1 8 8v12H10z" fill="#dcdce2"/>
+          <rect x="60" y="17" width="120" height="10" rx="5" fill="#fff"/>
+          <rect x="22" y="40" width="40" height="8" rx="4" fill="#2a2a31"/>
+          <g fill="#da932c"><circle cx="206" cy="44" r="9"/></g>
+          <path d="M200 41h3l2 6h6l2-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <g>
+            <rect x="22" y="60" width="60" height="76" rx="5" fill="#fff" stroke="#e2e2e7"/>
+            <rect x="90" y="60" width="60" height="76" rx="5" fill="#fff" stroke="#e2e2e7"/>
+            <rect x="158" y="60" width="60" height="76" rx="5" fill="#fff" stroke="#e2e2e7"/>
+            <rect x="28" y="66" width="48" height="36" rx="3" fill="#f3d9b1"/>
+            <rect x="96" y="66" width="48" height="36" rx="3" fill="#bfe0f8"/>
+            <rect x="164" y="66" width="48" height="36" rx="3" fill="#cfe8bd"/>
+            <rect x="28" y="108" width="34" height="5" rx="2.5" fill="#9a9aa3"/><rect x="96" y="108" width="30" height="5" rx="2.5" fill="#9a9aa3"/><rect x="164" y="108" width="38" height="5" rx="2.5" fill="#9a9aa3"/>
+            <rect x="28" y="120" width="24" height="9" rx="4.5" fill="#da932c"/><rect x="96" y="120" width="24" height="9" rx="4.5" fill="#da932c"/><rect x="164" y="120" width="24" height="9" rx="4.5" fill="#da932c"/>
+          </g>
+        </svg>
+        <div><span class="kicker">Fra idé til nettbutikk</span><h2>Consulting</h2><p>Jeg hjelper bedrifter med å komme seg på nett, enten med egne løsninger eller med etablerte plattformer som Shopify. Som konsulent tar jeg dem gjennom hele prosessen, fra idé til ferdig nettbutikk.</p><ul class="points"><li>Nettbutikk og hjemmeside</li><li>Shopify og andre plattformer</li><li>Skreddersydde løsninger</li><li>Hjelp hele veien</li></ul></div>
+      </article>
+      <article class="info-item" data-info="hardware" hidden>
+        <svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="44" y="10" width="92" height="140" rx="6" fill="#15151a" stroke="#2c2c34"/>
+          <g fill="#24242c">
+            <rect x="52" y="20" width="76" height="20" rx="3"/><rect x="52" y="46" width="76" height="20" rx="3"/>
+            <rect x="52" y="72" width="76" height="20" rx="3"/><rect x="52" y="98" width="76" height="20" rx="3"/>
+            <rect x="52" y="124" width="76" height="18" rx="3"/>
+          </g>
+          <g fill="#3a3a44">
+            <rect x="80" y="27" width="40" height="6" rx="2"/><rect x="80" y="53" width="40" height="6" rx="2"/>
+            <rect x="80" y="79" width="40" height="6" rx="2"/><rect x="80" y="105" width="40" height="6" rx="2"/>
+          </g>
+          <g class="leds">
+            <circle cx="60" cy="30" r="2.5" fill="#00cc33"/><circle cx="68" cy="30" r="2.5" fill="#d65b4a"/>
+            <circle cx="60" cy="56" r="2.5" fill="#00cc33"/><circle cx="68" cy="56" r="2.5" fill="#00cc33"/>
+            <circle cx="60" cy="82" r="2.5" fill="#00cc33"/><circle cx="68" cy="82" r="2.5" fill="#da932c"/>
+            <circle cx="60" cy="108" r="2.5" fill="#00cc33"/><circle cx="68" cy="108" r="2.5" fill="#00cc33"/>
+          </g>
+          <rect x="150" y="50" width="56" height="100" rx="6" fill="#d65b4a"/>
+          <rect x="158" y="60" width="40" height="6" rx="3" fill="#fff" opacity=".7"/>
+          <rect x="158" y="72" width="40" height="6" rx="3" fill="#fff" opacity=".4"/>
+          <circle cx="178" cy="118" r="14" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+          <circle cx="178" cy="118" r="4" fill="#fff" opacity=".8"/>
+        </svg>
+        <div><span class="kicker">For private og bedrifter</span><h2>Hardware</h2><p>Jeg bygger og setter sammen alt fra kontormaskiner og gamingmaskiner til servere, for både private og bedrifter. Jeg hjelper også med oppgraderinger, justeringer og reparasjoner.</p><ul class="points"><li>Kontormaskiner</li><li>Gamingmaskiner</li><li>Servere</li><li>Oppgradering og reparasjon</li></ul></div>
+      </article>
+    </section>
   </main>
 
   <footer id="clock" aria-live="off"></footer>
   <script src="/clock.js?v=3"></script>
-  <script src="/home.js?v=1"></script>
+  <script src="/home.js?v=4"></script>
 </body>
 </html>
