@@ -76,22 +76,21 @@ function raidgeekPage(site) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${live ? '' : '<meta name="robots" content="noindex">'}
-  <meta name="theme-color" content="#12131c">
+  <meta name="theme-color" content="#090b0b">
   <title>${escape(live ? site.title : 'Raidgeek')}</title>
-  <link rel="icon" href="/raidgeek/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/raidgeek/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/raidgeek/apple-touch-icon.png">
+  <link rel="icon" href="/raidgeek/viking-favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/raidgeek/viking-touch-icon.png">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; }
-    body { margin: 0; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 2rem 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; color: #d5d9e6; background: #12131c radial-gradient(ellipse 60rem 32rem at 50% 38%, #2c2560, #12131c 75%) no-repeat; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 2rem 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; color: #d5d9e6; background: #090b0b; }
     h1 { margin: 0; width: 100%; line-height: 0; }
-    h1 img { width: min(560px, 100%); height: auto; }
+    h1 img { width: auto; height: auto; max-width: 100%; max-height: min(720px, 76vh); }
     .tagline { margin: 1.75rem 0 0; font-size: 1.2rem; }
     .text { max-width: 620px; margin-top: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
-  <h1><img src="/raidgeek/logo.svg" alt="Raidgeek" width="560" height="343"></h1>
+  <h1><img src="/raidgeek/viking-logo.webp" alt="Raidgeek" width="868" height="963"></h1>
   ${tagline ? `<p class="tagline">${escape(tagline)}</p>` : ''}
   ${text ? `<div class="text">\n      ${text}\n  </div>` : ''}
 </body>
