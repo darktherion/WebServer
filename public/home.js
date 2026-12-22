@@ -7,18 +7,17 @@ fetch('/api/me').then(async res => {
   document.getElementById('sites-link').hidden = !u.is_admin;
 });
 
-// Trykk på en flis viser teksten for den under flisene. Trykk igjen for å skjule.
+// Trykk på en flis viser teksten for den under flisene. Feltet er alltid åpent.
 const info = document.getElementById('info');
 const tiles = document.querySelectorAll('.tile[data-info]');
-tiles.forEach(tile => tile.addEventListener('click', () => {
-  const open = tile.getAttribute('aria-expanded') !== 'true';
-  tiles.forEach(t => t.setAttribute('aria-expanded', String(open && t === tile)));
-  info.querySelectorAll('.info-item').forEach(item => {
-    item.hidden = !(open && item.dataset.info === tile.dataset.info);
-  });
-  info.dataset.color = open ? tile.classList[1] : '';
-  info.hidden = !open;
-}));
+function showInfo(key, color) {
+  tiles.forEach(t => t.setAttribute('aria-expanded', String(t.dataset.info === key)));
+  info.querySelectorAll('.info-item').forEach(item => { item.hidden = item.dataset.info !== key; });
+  info.dataset.color = color;
+}
+tiles.forEach(tile => tile.addEventListener('click', () => showInfo(tile.dataset.info, tile.classList[1])));
+// Logoen tar deg tilbake til velkomstteksten
+document.querySelector('.logo-btn').addEventListener('click', () => showInfo('welcome', 'brand'));
 
 // Skalerer forsiden opp på store skjermer (f.eks. 4K), så den ser ut som på 1920×1080.
 function scalePage() {
@@ -32,3 +31,38 @@ function scalePage() {
 scalePage();
 addEventListener('resize', scalePage);
 addEventListener('load', scalePage);
+
+// Kontaktskjema
+const dialog = document.getElementById('contact');
+const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-status');
+document.getElementById('contact-open').addEventListener('click', () => {
+  contactStatus.textContent = '';
+  contactStatus.className = '';
+  dialog.showModal();
+});
+document.getElementById('contact-close').addEventListener('click', () => dialog.close());
+contactForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = contactForm.querySelector('[type=submit]');
+  button.disabled = true;
+  contactStatus.className = '';
+  contactStatus.textContent = 'Sender …';
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Noe gikk galt. Prøv igjen.');
+    contactForm.reset();
+    contactStatus.className = 'ok';
+    contactStatus.textContent = 'Takk! Meldingen er sendt.';
+  } catch (err) {
+    contactStatus.className = 'error';
+    contactStatus.textContent = err.message;
+  } finally {
+    button.disabled = false;
+  }
+});

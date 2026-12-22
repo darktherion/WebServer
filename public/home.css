@@ -201,3 +201,45 @@ body.home { background-position: center var(--bgy, -6px); }
   .hero { padding-top: 2rem; justify-content: flex-start; }
   body.home { background-position: center 40px; }
 }
+
+/* Velkomsttekst og klikkbar logo */
+.info[data-color="brand"] { --accent: #00cc33; }
+.logo-btn { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; width: 100%; line-height: 0; }
+.logo-btn:focus-visible { outline: 2px solid #00cc33; outline-offset: 6px; border-radius: 4px; }
+
+/* Kontaktknapp og -skjema */
+.contact-row { text-align: center; margin-top: 24px; }
+.contact-btn {
+  background: #00cc33; color: #0b1a10; border: 0; border-radius: 4px;
+  padding: .7rem 1.6rem; font: inherit; font-weight: 700; cursor: pointer;
+  transition: filter .15s, transform .15s;
+}
+.contact-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.contact-btn:disabled { opacity: .6; cursor: wait; }
+.secondary-btn {
+  background: none; border: 1px solid #555; color: #ccc; border-radius: 4px;
+  padding: .7rem 1.2rem; font: inherit; cursor: pointer;
+}
+.contact-dialog {
+  width: min(480px, 92vw); border: 0; border-top: 3px solid #00cc33; border-radius: 8px;
+  background: #1b1b21; color: #fff; padding: 1.8rem;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.contact-dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
+.contact-dialog h2 { margin: 0 0 .3rem; }
+.muted-text { color: #9a9aa3; margin: 0 0 1.2rem; }
+.contact-dialog label { display: block; margin-bottom: .9rem; font-size: .9rem; color: #c8c8d0; }
+.contact-dialog input, .contact-dialog textarea {
+  display: block; width: 100%; margin-top: .3rem; padding: .6rem .7rem;
+  background: #111116; border: 1px solid #34343d; border-radius: 4px; color: #fff; font: inherit;
+}
+.contact-dialog input:focus, .contact-dialog textarea:focus { outline: 2px solid #00cc33; border-color: transparent; }
+.contact-dialog textarea { resize: vertical; }
+.contact-dialog .hp { position: absolute; left: -9999px; }
+#contact-status { min-height: 1.2em; margin: 0 0 .8rem; font-size: .9rem; }
+#contact-status.ok { color: #4ade80; }
+#contact-status.error { color: #f87171; }
+.contact-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+.topbar .topbar-contact { border: 0; padding: 0; color: #00cc33; font-weight: 600; }
+.topbar .topbar-contact:hover { color: #3dff6e; }

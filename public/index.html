@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tenrix</title>
-  <link rel="stylesheet" href="/home.css?v=9">
+  <link rel="stylesheet" href="/home.css?v=12">
 </head>
 <body class="home">
   <nav class="topbar">
+    <button type="button" id="contact-open" class="topbar-contact">Kontakt</button>
     <a href="/prosjekter">Prosjekter</a>
     <a id="sites-link" href="/domener" hidden>Domener</a>
     <a id="users-link" href="/brukere" hidden>Brukere</a>
@@ -16,9 +17,9 @@
   </nav>
 
   <main class="hero">
-    <h1><img src="/img/logo.png" alt="Tenrix.com" width="868" height="95"></h1>
+    <h1><button type="button" class="logo-btn" data-info="welcome" title="Til velkomstteksten"><img src="/img/logo.png" alt="Tenrix.com" width="868" height="95"></button></h1>
     <div class="tiles">
-      <button type="button" class="tile blue" data-info="programming" aria-controls="info" aria-expanded="true">
+      <button type="button" class="tile blue" data-info="programming" aria-controls="info" aria-expanded="false">
         <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="3"/><path d="M6 18h52"/><circle cx="11" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/><path d="M24 28l-7 6 7 6M40 28l7 6-7 6M35 25l-6 18"/></svg>
         <span class="label">Programming<small>Web, apper og systemer</small></span>
       </button>
@@ -36,8 +37,23 @@
       </button>
     </div>
 
-    <section id="info" class="info" data-color="blue" aria-live="polite">
-      <article class="info-item" data-info="programming">
+    <section id="info" class="info" data-color="brand" aria-live="polite">
+      <article class="info-item" data-info="welcome">
+        <svg viewBox="0 0 240 160" aria-hidden="true">
+          <rect x="52" y="14" width="64" height="62" rx="5" fill="#279cf3"/>
+          <rect x="124" y="14" width="64" height="62" rx="5" fill="#66b92e"/>
+          <rect x="52" y="84" width="64" height="62" rx="5" fill="#da932c"/>
+          <rect x="124" y="84" width="64" height="62" rx="5" fill="#d65b4a"/>
+          <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M78 38l-7 7 7 7M90 38l7 7-7 7"/>
+            <path d="M156 28l9 14-9 18-9-18z"/><circle cx="156" cy="43" r="2.5"/>
+            <path d="M68 104h5l4 18h18l3-12H75"/><circle cx="80" cy="129" r="2.5"/><circle cx="93" cy="129" r="2.5"/>
+            <rect x="145" y="104" width="22" height="22" rx="2"/><path d="M151 104v-5M161 104v-5M151 131v-5M161 131v-5M145 110h-5M145 120h-5M172 110h-5M172 120h-5"/>
+          </g>
+        </svg>
+        <div><span class="kicker">Hei og velkommen</span><h2>Velkommen til Tenrix!</h2><p>Med 30 års erfaring hjelper vi bedrifter og private med programmering, visuell identitet, nettbutikker og maskinvare. Trykk på en av flisene for å lese mer.</p><ul class="points"><li>Programmering og systemer</li><li>Logo og visuell identitet</li><li>Nettbutikk og konsulenthjelp</li><li>PC-er og servere</li></ul></div>
+      </article>
+      <article class="info-item" data-info="programming" hidden>
         <svg viewBox="0 0 240 160" aria-hidden="true">
           <rect x="10" y="12" width="220" height="136" rx="8" fill="#15151a" stroke="#2c2c34"/>
           <path d="M10 20a8 8 0 0 1 8-8h204a8 8 0 0 1 8 8v12H10z" fill="#24242c"/>
@@ -121,8 +137,24 @@
     </section>
   </main>
 
+  <dialog id="contact" class="contact-dialog" aria-labelledby="contact-title">
+    <form id="contact-form" novalidate>
+      <h2 id="contact-title">Kontakt meg</h2>
+      <p class="muted-text">Skriv en melding, så svarer jeg deg på e-post så snart jeg kan.</p>
+      <label>Navn<input name="name" required maxlength="200" autocomplete="name"></label>
+      <label>E-post<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Melding<textarea name="message" required minlength="5" maxlength="5000" rows="6"></textarea></label>
+      <label class="hp" aria-hidden="true">Nettside<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p id="contact-status" role="status"></p>
+      <div class="contact-actions">
+        <button type="button" id="contact-close" class="secondary-btn">Lukk</button>
+        <button type="submit" class="contact-btn">Send melding</button>
+      </div>
+    </form>
+  </dialog>
+
   <footer id="clock" aria-live="off"></footer>
   <script src="/clock.js?v=3"></script>
-  <script src="/home.js?v=4"></script>
+  <script src="/home.js?v=7"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@ import mysql from 'mysql2/promise';
 import { createAuth, initAuthTables } from './auth.js';
 import { usersRouter } from './users.js';
 import { initSitesTable, siteMiddleware, sitesRouter } from './sites.js';
+import { initContactTable, contactHandler } from './contact.js';
 
 const db = mysql.createPool({
   socketPath: process.env.DB_SOCKET,
@@ -16,6 +17,7 @@ const db = mysql.createPool({
 
 await initAuthTables(db);
 await initSitesTable(db);
+await initContactTable(db);
 const auth = createAuth(db);
 
 const app = express();
@@ -42,6 +44,7 @@ app.get('/style.css', (req, res) => res.sendFile('style.css', { root: 'public' }
 app.get('/clock.js', (req, res) => res.sendFile('clock.js', { root: 'public' }));
 app.post('/login', auth.login);
 app.post('/logout', auth.logout);
+app.post('/api/contact', contactHandler(db));
 
 // --- Alt under her krever innlogging ---
 app.use(auth.requireLogin);
