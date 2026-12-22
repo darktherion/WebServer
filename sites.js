@@ -7,6 +7,8 @@ const APP_HOSTS = new Set(['tenrix.com', 'localhost', '127.0.0.1']);
 // Domener som viser Raidgeek-siden med logo. Undertittel og tekst kan fortsatt
 // endres på tenrix.com/domener; er domenet «parkert» der, vises bare logoen.
 const RAIDGEEK_HOSTS = new Set(['raidgeek.com', 'raidgeek.no', 'rgeek.no']);
+// Spillet lastes ned fra /spill/, som nginx bare leverer på dette domenet.
+const RAIDGEEK_DOWNLOAD_HOST = 'raidgeek.com';
 const raidgeekFiles = express.static('public/img/raidgeek', { index: false, maxAge: '1h' });
 
 const COLOR = /^#[0-9a-f]{6}$/i;
@@ -66,7 +68,7 @@ const toParagraphs = (body) =>
     .map((p) => `<p>${escape(p).replace(/\n/g, '<br>')}</p>`)
     .join('\n      ');
 
-function raidgeekPage(site) {
+function raidgeekPage(site, showDownload = false) {
   const live = site && !site.parked;
   const text = live ? toParagraphs(site.body) : '';
   const tagline = live ? site.tagline : 'Siden er under arbeid.';
@@ -86,13 +88,23 @@ function raidgeekPage(site) {
     h1 { margin: 0; width: 100%; line-height: 0; }
     h1 img { width: auto; height: auto; max-width: 100%; max-height: min(720px, 76vh); }
     .tagline { margin: 1.75rem 0 0; font-size: 1.2rem; }
-    .text { max-width: 620px; margin-top: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .text { max-width: 620px; margin-top: 1rem; line-height: 1.6; overflow-wrap: anywhere; }${showDownload ? `
+    h1 img { max-height: min(720px, max(240px, 100svh - 18rem)); }
+    .download { margin-top: 1.75rem; }
+    .download a { display: inline-block; padding: .9rem 2rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .download a:hover { background: #ffc94d; }
+    .download a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .download p { max-width: 26rem; margin: .9rem auto 0; font-size: .95rem; line-height: 1.5; color: #a3a9b8; }` : ''}
   </style>
 </head>
 <body>
   <h1><img src="/raidgeek/viking-logo.webp" alt="Raidgeek" width="868" height="963"></h1>
   ${tagline ? `<p class="tagline">${escape(tagline)}</p>` : ''}
   ${text ? `<div class="text">\n      ${text}\n  </div>` : ''}
+  ${showDownload ? `<div class="download">
+    <a href="/spill/Raidgeek.zip" download>Last ned Raidgeek</a>
+    <p>Windows, ca. 38 MB. Pakk ut hele zip-filen før du starter Raidgeek.exe.</p>
+  </div>` : ''}
 </body>
 </html>`;
 }
@@ -141,7 +153,7 @@ export function siteMiddleware(db) {
     const domain = normalizeHost(req.hostname);
     const [rows] = await db.execute('SELECT * FROM sites WHERE domain = ?', [domain]);
     if (req.path !== '/') return res.redirect(302, '/');
-    if (RAIDGEEK_HOSTS.has(domain)) return res.type('html').send(raidgeekPage(rows[0]));
+    if (RAIDGEEK_HOSTS.has(domain)) return res.type('html').send(raidgeekPage(rows[0], domain === RAIDGEEK_DOWNLOAD_HOST));
     if (!rows[0]) return res.status(404).type('html').send(parkedPage(domain));
     if (rows[0].parked) return res.type('html').send(parkedPage(domain));
     res.type('html').send(page(rows[0]));
