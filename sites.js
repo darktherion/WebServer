@@ -4,6 +4,11 @@ import express from 'express';
 // får en offentlig side hentet fra tabellen «sites».
 const APP_HOSTS = new Set(['tenrix.com', 'localhost', '127.0.0.1']);
 
+// Domener som viser Raidgeek-siden med logo. Undertittel og tekst kan fortsatt
+// endres på tenrix.com/domener; er domenet «parkert» der, vises bare logoen.
+const RAIDGEEK_HOSTS = new Set(['raidgeek.com', 'raidgeek.no', 'rgeek.no']);
+const raidgeekFiles = express.static('public/img/raidgeek', { index: false, maxAge: '1h' });
+
 const COLOR = /^#[0-9a-f]{6}$/i;
 const DOMAIN = /^(?!-)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$/;
 
@@ -53,13 +58,48 @@ export const isAppHost = (host) => APP_HOSTS.has(normalizeHost(host));
 const escape = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-function page({ title, tagline = '', body = '', accent = '#2563eb' }, status = '') {
-  const paragraphs = String(body)
+const toParagraphs = (body) =>
+  String(body ?? '')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean)
     .map((p) => `<p>${escape(p).replace(/\n/g, '<br>')}</p>`)
     .join('\n      ');
+
+function raidgeekPage(site) {
+  const live = site && !site.parked;
+  const text = live ? toParagraphs(site.body) : '';
+  const tagline = live ? site.tagline : 'Siden er under arbeid.';
+  return `<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  ${live ? '' : '<meta name="robots" content="noindex">'}
+  <meta name="theme-color" content="#12131c">
+  <title>${escape(live ? site.title : 'Raidgeek')}</title>
+  <link rel="icon" href="/raidgeek/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/raidgeek/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/raidgeek/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 2rem 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; color: #d5d9e6; background: #12131c radial-gradient(ellipse 60rem 32rem at 50% 38%, #2c2560, #12131c 75%) no-repeat; }
+    h1 { margin: 0; width: 100%; line-height: 0; }
+    h1 img { width: min(560px, 100%); height: auto; }
+    .tagline { margin: 1.75rem 0 0; font-size: 1.2rem; }
+    .text { max-width: 620px; margin-top: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1><img src="/raidgeek/logo.svg" alt="Raidgeek" width="560" height="343"></h1>
+  ${tagline ? `<p class="tagline">${escape(tagline)}</p>` : ''}
+  ${text ? `<div class="text">\n      ${text}\n  </div>` : ''}
+</body>
+</html>`;
+}
+
+function page({ title, tagline = '', body = '', accent = '#2563eb' }, status = '') {
+  const paragraphs = toParagraphs(body);
   return `<!DOCTYPE html>
 <html lang="no">
 <head>
@@ -92,15 +132,22 @@ function page({ title, tagline = '', body = '', accent = '#2563eb' }, status = '
 
 // Middleware: viser domenets side hvis forespørselen ikke gjelder selve appen.
 export function siteMiddleware(db) {
-  return async (req, res, next) => {
+  const router = express.Router();
+  // Logofilene, åpent tilgjengelig bare på Raidgeek-domenene.
+  router.use('/raidgeek', (req, res, next) =>
+    RAIDGEEK_HOSTS.has(normalizeHost(req.hostname)) ? raidgeekFiles(req, res, next) : next()
+  );
+  router.use(async (req, res, next) => {
     if (isAppHost(req.hostname)) return next();
     const domain = normalizeHost(req.hostname);
     const [rows] = await db.execute('SELECT * FROM sites WHERE domain = ?', [domain]);
     if (req.path !== '/') return res.redirect(302, '/');
+    if (RAIDGEEK_HOSTS.has(domain)) return res.type('html').send(raidgeekPage(rows[0]));
     if (!rows[0]) return res.status(404).type('html').send(parkedPage(domain));
     if (rows[0].parked) return res.type('html').send(parkedPage(domain));
     res.type('html').send(page(rows[0]));
-  };
+  });
+  return router;
 }
 
 // API for å administrere domenesidene (krever administrator).
