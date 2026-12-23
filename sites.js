@@ -7,7 +7,7 @@ const APP_HOSTS = new Set(['tenrix.com', 'localhost', '127.0.0.1']);
 // Domener som viser Raidgeek-siden med logo. Undertittel og tekst kan fortsatt
 // endres på tenrix.com/domener; er domenet «parkert» der, vises bare logoen.
 const RAIDGEEK_HOSTS = new Set(['raidgeek.com', 'raidgeek.no', 'rgeek.no']);
-// Spillet lastes ned fra /spill/, som nginx bare leverer på dette domenet.
+// Spillet lastes ned fra kontosiden /konto/, som bare finnes på dette domenet.
 const RAIDGEEK_DOWNLOAD_HOST = 'raidgeek.com';
 const raidgeekFiles = express.static('public/img/raidgeek', { index: false, maxAge: '1h' });
 
@@ -91,9 +91,11 @@ function raidgeekPage(site, showDownload = false) {
     .text { max-width: 620px; margin-top: 1rem; line-height: 1.6; overflow-wrap: anywhere; }${showDownload ? `
     h1 img { max-height: min(720px, max(240px, 100svh - 18rem)); }
     .download { margin-top: 1.75rem; }
-    .download a { display: inline-block; padding: .9rem 2rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-    .download a:hover { background: #ffc94d; }
+    .download .button { display: inline-block; padding: .9rem 2rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .download .button:hover { background: #ffc94d; }
     .download a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .download .login { color: #f0b429; font-size: 1.05rem; border-radius: 4px; }
+    .download .login:hover { color: #ffc94d; }
     .download p { max-width: 26rem; margin: .9rem auto 0; font-size: .95rem; line-height: 1.5; color: #a3a9b8; }` : ''}
   </style>
 </head>
@@ -102,8 +104,9 @@ function raidgeekPage(site, showDownload = false) {
   ${tagline ? `<p class="tagline">${escape(tagline)}</p>` : ''}
   ${text ? `<div class="text">\n      ${text}\n  </div>` : ''}
   ${showDownload ? `<div class="download">
-    <a href="/spill/Raidgeek.zip" download>Last ned Raidgeek</a>
-    <p>Windows, ca. 38 MB. Pakk ut hele zip-filen før du starter Raidgeek.exe.</p>
+    <a class="button" href="/konto/#ny">Lag konto og last ned</a>
+    <p><a class="login" href="/konto/">Har du konto? Logg inn</a></p>
+    <p>Windows, ca. 104 MB. Pakk ut hele zip-filen før du starter Raidgeek.exe.</p>
   </div>` : ''}
 </body>
 </html>`;
