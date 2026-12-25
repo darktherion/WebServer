@@ -9,6 +9,8 @@ const APP_HOSTS = new Set(['tenrix.com', 'localhost', '127.0.0.1']);
 const RAIDGEEK_HOSTS = new Set(['raidgeek.com', 'raidgeek.no', 'rgeek.no']);
 // Spillet lastes ned fra kontosiden /konto/, som bare finnes på dette domenet.
 const RAIDGEEK_DOWNLOAD_HOST = 'raidgeek.com';
+// Nedlastingsknappen er skjult til betaen av ny versjon er klar. Sett til true for å vise den igjen.
+const RAIDGEEK_DOWNLOAD_OPEN = false;
 const raidgeekFiles = express.static('public/img/raidgeek', { index: false, maxAge: '1h' });
 
 const COLOR = /^#[0-9a-f]{6}$/i;
@@ -110,10 +112,10 @@ function raidgeekPage(site, showDownload = false) {
   ${tagline ? `<p class="tagline">${escape(tagline)}</p>` : ''}
   ${text ? `<div class="text">\n      ${text}\n  </div>` : ''}
   ${showDownload ? `<div class="download">
-    <a class="button" href="/konto/#ny">Lag konto og prøv early beta</a>
-    <p class="beta">Spillet er under arbeid. Mye mangler, og ting kan endre seg.</p>
+    ${RAIDGEEK_DOWNLOAD_OPEN ? `<a class="button" href="/konto/#ny">Lag konto og prøv early beta</a>
+    <p class="beta">Spillet er under arbeid. Mye mangler, og ting kan endre seg.</p>` : '<p class="beta">En ny beta er på vei. Nedlastingen åpner igjen når den er klar.</p>'}
     <p><a class="login" href="/konto/">Har du konto? Logg inn</a></p>
-    <p>Windows, ca. 104 MB. Pakk ut hele zip-filen før du starter Raidgeek.exe.</p>
+    ${RAIDGEEK_DOWNLOAD_OPEN ? '<p>Windows, ca. 104 MB. Pakk ut hele zip-filen før du starter Raidgeek.exe.</p>' : ''}
   </div>` : ''}
 </body>
 </html>`;
