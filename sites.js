@@ -71,7 +71,8 @@ const toParagraphs = (body) =>
 function raidgeekPage(site, showDownload = false) {
   const live = site && !site.parked;
   const text = live ? toParagraphs(site.body) : '';
-  const tagline = live ? site.tagline : 'Siden er under arbeid.';
+  // Med nedlasting sier beta-linjen under knappen at spillet er under arbeid.
+  const tagline = live ? site.tagline : showDownload ? '' : 'Siden er under arbeid.';
   return `<!DOCTYPE html>
 <html lang="no">
 <head>
@@ -93,14 +94,15 @@ function raidgeekPage(site, showDownload = false) {
     /* Øya bak alt, duset ned så teksten er lett å lese. */
     body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(9, 11, 11, .62), rgba(9, 11, 11, .30) 62%, rgba(9, 11, 11, .68)), url("/raidgeek/oya-bakgrunn.webp") center / cover no-repeat; }
     @media (max-width: 700px) { body::before { background-image: linear-gradient(rgba(9, 11, 11, .55), rgba(9, 11, 11, .62)), url("/raidgeek/oya-bakgrunn-liten.webp"); } }
-    h1 img { max-height: min(720px, max(240px, 100svh - 18rem)); }
+    h1 img { max-height: min(720px, max(240px, 100svh - 21rem)); }
     .download { margin-top: 1.75rem; }
-    .download .button { display: inline-block; padding: .9rem 2rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; text-shadow: none; }
+    .download .button { display: inline-block; padding: .9rem 1.5rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; text-shadow: none; }
     .download .button:hover { background: #ffc94d; }
     .download a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .download .login { color: #f0b429; font-size: 1.05rem; border-radius: 4px; }
     .download .login:hover { color: #ffc94d; }
-    .download p { max-width: 26rem; margin: .9rem auto 0; font-size: .95rem; line-height: 1.5; color: #d3d8e4; }` : ''}
+    .download p { max-width: 26rem; margin: .9rem auto 0; font-size: .95rem; line-height: 1.5; color: #d3d8e4; }
+    .download .beta { font-size: 1.2rem; font-weight: 600; color: #fff; }` : ''}
   </style>
 </head>
 <body>
@@ -108,7 +110,8 @@ function raidgeekPage(site, showDownload = false) {
   ${tagline ? `<p class="tagline">${escape(tagline)}</p>` : ''}
   ${text ? `<div class="text">\n      ${text}\n  </div>` : ''}
   ${showDownload ? `<div class="download">
-    <a class="button" href="/konto/#ny">Lag konto og last ned</a>
+    <a class="button" href="/konto/#ny">Lag konto og prøv early beta</a>
+    <p class="beta">Spillet er under arbeid. Mye mangler, og ting kan endre seg.</p>
     <p><a class="login" href="/konto/">Har du konto? Logg inn</a></p>
     <p>Windows, ca. 104 MB. Pakk ut hele zip-filen før du starter Raidgeek.exe.</p>
   </div>` : ''}
