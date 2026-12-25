@@ -89,14 +89,18 @@ function raidgeekPage(site, showDownload = false) {
     h1 img { width: auto; height: auto; max-width: 100%; max-height: min(720px, 76vh); }
     .tagline { margin: 1.75rem 0 0; font-size: 1.2rem; }
     .text { max-width: 620px; margin-top: 1rem; line-height: 1.6; overflow-wrap: anywhere; }${showDownload ? `
+    body { text-shadow: 0 1px 10px rgba(0, 0, 0, .85); }
+    /* Øya bak alt, duset ned så teksten er lett å lese. */
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(9, 11, 11, .62), rgba(9, 11, 11, .30) 62%, rgba(9, 11, 11, .68)), url("/raidgeek/oya-bakgrunn.webp") center / cover no-repeat; }
+    @media (max-width: 700px) { body::before { background-image: linear-gradient(rgba(9, 11, 11, .55), rgba(9, 11, 11, .62)), url("/raidgeek/oya-bakgrunn-liten.webp"); } }
     h1 img { max-height: min(720px, max(240px, 100svh - 18rem)); }
     .download { margin-top: 1.75rem; }
-    .download .button { display: inline-block; padding: .9rem 2rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .download .button { display: inline-block; padding: .9rem 2rem; border-radius: 10px; background: #f0b429; color: #14100a; font-size: 1.25rem; font-weight: 700; text-decoration: none; text-shadow: none; }
     .download .button:hover { background: #ffc94d; }
     .download a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .download .login { color: #f0b429; font-size: 1.05rem; border-radius: 4px; }
     .download .login:hover { color: #ffc94d; }
-    .download p { max-width: 26rem; margin: .9rem auto 0; font-size: .95rem; line-height: 1.5; color: #a3a9b8; }` : ''}
+    .download p { max-width: 26rem; margin: .9rem auto 0; font-size: .95rem; line-height: 1.5; color: #d3d8e4; }` : ''}
   </style>
 </head>
 <body>
